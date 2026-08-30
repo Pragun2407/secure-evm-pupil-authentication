@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVM Biometric Simulation</title>
+    <!-- Add Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Link to your external CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- MediaPipe CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="govt-logo">
+                    <i class="fas fa-vote-yea"></i>
+                </div>
+                <div>
+                    <h1>Secure EVM Biometric Simulation</h1>
+                    <p>Electronic Voting System with Video-based Iris Authentication</p>
+                </div>
+            </div>
+            <div class="disclaimer">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>This is a simulation for demonstration purposes only</span>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <!-- Updated Progress Tracker (5 steps now) -->
+        <div class="progress-container">
+            <div class="progress-step">
+                <div class="step-number active" id="step1-indicator">1</div>
+                <div class="step-label">DigiLocker</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-number" id="step2-indicator">2</div>
+                <div class="step-label">ID Verification</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-number" id="step3-indicator">3</div>
+                <div class="step-label">Face Verification</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-number" id="step4-indicator">4</div>
+                <div class="step-label">Iris Video Scan</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-number" id="step5-indicator">5</div>
+                <div class="step-label">Voting</div>
+            </div>
+        </div>
+        <!-- STEP 1: DIGILOCKER VERIFICATION -->
+        <div class="auth-step active" id="step1">
+            <h2><i class="fas fa-cloud"></i> Step 1: DigiLocker Verification</h2>
+            <p>Access your government documents securely through DigiLocker. This verifies your identity using official documents.</p>
+            <div class="digilocker-container">
+                <div class="digilocker-header">
+                    <div class="digilocker-logo">
+                        <i class="fas fa-lock"></i>
+                        <span>DigiLocker</span>
+                    </div>
+                    <div class="govt-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Government Verified</span>
+                    </div>
+                </div>
+                <div class="digilocker-content">
+                    <div class="digilocker-method">
+                        <h3><i class="fas fa-sign-in-alt"></i> Choose Verification Method</h3>
+                        <div class="method-options">
+                            <div class="method-option active" data-method="aadhaar">
+                                <i class="fas fa-fingerprint"></i>
+                                <h4>Aadhaar Based</h4>
+                                <p>Use your Aadhaar number with OTP</p>
+                            </div>
+                            <div class="method-option" data-method="mobile">
+                                <i class="fas fa-mobile-alt"></i>
+                                <h4>Mobile OTP</h4>
+                                <p>Registered mobile number</p>
+                            </div>
+                            <div class="method-option" data-method="documents">
+                                <i class="fas fa-file-contract"></i>
+                                <h4>Document Upload</h4>
+                                <p>Upload identity documents</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="digilocker-form" id="digilocker-form">
+                        <div class="form-group">
+                            <label for="digilocker-id"><i class="fas fa-id-card"></i> Aadhaar Number / Username</label>
+                            <input type="text" id="digilocker-id" placeholder="Enter 12-digit Aadhaar or DigiLocker ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="digilocker-otp"><i class="fas fa-sms"></i> OTP Verification</label>
+                            <div class="otp-container">
+                                <input type="text" id="digilocker-otp" placeholder="Enter OTP" maxlength="6">
+                                <button id="send-digilocker-otp" class="btn-otp">
+                                    <i class="fas fa-paper-plane"></i> Send OTP
+                                </button>
+                            </div>
+                        </div>
+                        <div class="documents-section">
+                            <h4><i class="fas fa-file-upload"></i> Available Documents (Auto-fetched)</h4>
+                            <div class="document-list">
+                                <div class="document-item" data-doc="aadhaar">
+                                    <i class="fas fa-id-card"></i>
+                                    <span>Aadhaar Card</span>
+                                    <span class="doc-status verified"><i class="fas fa-check-circle"></i> Verified</span>
+                                </div>
+                                <div class="document-item" data-doc="pan">
+                                    <i class="fas fa-file-invoice"></i>
+                                    <span>PAN Card</span>
+                                    <span class="doc-status verified"><i class="fas fa-check-circle"></i> Verified</span>
+                                </div>
+                                <div class="document-item" data-doc="voterid">
+                                    <i class="fas fa-vote-yea"></i>
+                                    <span>Voter ID</span>
+                                    <span class="doc-status available"><i class="fas fa-check"></i> Available</span>
+                                </div>
+                                <div class="document-item" data-doc="dl">
+                                    <i class="fas fa-car"></i>
+                                    <span>Driving License</span>
+                                    <span class="doc-status available"><i class="fas fa-check"></i> Available</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="security-features">
+                            <h4><i class="fas fa-shield-alt"></i> Security Features</h4>
+                            <div class="security-list">
+                                <div class="security-item">
+                                    <i class="fas fa-lock"></i>
+                                    <span>256-bit Encryption</span>
+                                </div>
+                                <div class="security-item">
+                                    <i class="fas fa-user-shield"></i>
+                                    <span>Two-Factor Authentication</span>
+                                </div>
+                                <div class="security-item">
+                                    <i class="fas fa-history"></i>
+                                    <span>Session Timeout: 15 min</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-verify" id="verify-digilocker">
+                            <i class="fas fa-cloud-upload-alt"></i> Access DigiLocker & Continue
+                        </button>
+                    </div>
+                    <div class="digilocker-info">
+                        <div class="info-box">
+                            <i class="fas fa-info-circle"></i>
+                            <p>DigiLocker is a flagship initiative of Ministry of Electronics & IT (MeitY) under Digital India program.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- STEP 2: ID VERIFICATION (Updated from Step 1) -->
+        <div class="auth-step" id="step2">
+            <h2><i class="fas fa-id-card"></i> Step 2: ID Verification</h2>
+            <p>Select your preferred ID document from DigiLocker for verification.</p>
+            <div class="verification-box">
+                <div class="id-options">
+                    <div class="id-option active" data-id-type="aadhaar">
+                        <i class="fas fa-fingerprint"></i>
+                        <h3>Aadhaar Card</h3>
+                        <p>12-digit Unique ID</p>
+                        <div class="source-badge">From DigiLocker</div>
+                    </div>
+                    <div class="id-option" data-id-type="voterid">
+                        <i class="fas fa-id-badge"></i>
+                        <h3>Voter ID Card</h3>
+                        <p>EPIC Number</p>
+                        <div class="source-badge">From DigiLocker</div>
+                    </div>
+                    <div class="id-option" data-id-type="pan">
+                        <i class="fas fa-file-invoice"></i>
+                        <h3>PAN Card</h3>
+                        <p>Permanent Account Number</p>
+                        <div class="source-badge">From DigiLocker</div>
+                    </div>
+                </div>
+                <div class="selected-document">
+                    <h4><i class="fas fa-file-contract"></i> Selected Document Preview</h4>
+                    <div class="document-preview">
+                        <div class="preview-header">
+                            <i class="fas fa-id-card"></i>
+                            <div>
+                                <h5>Aadhaar Card</h5>
+                                <p class="doc-number">XXXX-XXXX-<span id="masked-aadhaar">1234</span></p>
+                            </div>
+                            <span class="verified-badge"><i class="fas fa-check-circle"></i> DigiLocker Verified</span>
+                        </div>
+                        <div class="preview-details">
+                            <div class="detail-item">
+                                <span class="label">Name:</span>
+                                <span class="value" id="preview-name">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Date of Birth:</span>
+                                <span class="value" id="preview-dob">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Gender:</span>
+                                <span class="value" id="preview-gender">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Address:</span>
+                                <span class="value" id="preview-address">-</span>
+                            </div>
+                        </div>
+                        <div class="preview-footer">
+                            <i class="fas fa-qrcode"></i>
+                            <span>QR Code Verified | Issued by UIDAI</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-verify" id="verify-id">
+                    <i class="fas fa-check-circle"></i> Verify ID & Continue
+                </button>
+                <div class="simulation-note">
+                    <i class="fas fa-info-circle"></i>
+                    <span>For simulation, document data is fetched from DigiLocker. Real system would access actual DigiLocker API.</span>
+                </div>
+            </div>
+        </div>
+        <!-- STEP 3: FACE VERIFICATION (Updated from Step 2) -->
+        <div class="auth-step" id="step3">
+            <h2><i class="fas fa-user-check"></i> Step 3: Face Verification</h2>
+            <p>Match your face with the photo from your ID document stored in DigiLocker.</p>
+            <div class="camera-warning">
+                <i class="fas fa-video"></i>
+                <span>Camera access is required for face verification. Please allow camera permissions.</span>
+            </div>
+            <div class="face-verification-container">
+                <div class="camera-section">
+                    <div class="camera-frame">
+                        <video id="face-video" autoplay playsinline muted></video>
+                        <canvas id="face-canvas"></canvas>
+                        <div class="face-overlay">
+                            <div class="alignment-guide"></div>
+                            <div class="instruction" id="camera-status">
+                                Starting camera...
+                            </div>
+                        </div>
+                    </div>
+                    <div class="camera-controls">
+                        <button class="btn-capture" id="capture-face" disabled>
+                            <i class="fas fa-camera"></i>
+                            <span id="capture-text">Capture Face</span>
+                        </button>
+                        <button class="btn-secondary" id="retry-face">
+                            <i class="fas fa-redo"></i> Retry
+                        </button>
+                    </div>
+                </div>
+                <div class="verification-result">
+                    <div class="comparison-section">
+                        <h4><i class="fas fa-exchange-alt"></i> Face Comparison</h4>
+                        <div class="comparison-container">
+                            <div class="image-compare">
+                                <div class="image-box">
+                                    <h5>Live Camera</h5>
+                                    <div class="image-placeholder" id="live-face">
+                                        <i class="fas fa-user"></i>
+                                        <span>Live feed will appear here</span>
+                                    </div>
+                                </div>
+                                <div class="vs-circle">
+                                    <span>VS</span>
+                                </div>
+                                <div class="image-box">
+                                    <h5>DigiLocker Photo</h5>
+                                    <div class="image-placeholder" id="digilocker-photo">
+                                        <i class="fas fa-id-card"></i>
+                                        <span>From Aadhaar/Voter ID</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="match-result">
+                                <div class="match-score">
+                                    <div class="score-circle">
+                                        <span id="match-percentage">0%</span>
+                                    </div>
+                                    <div class="score-label">Match Confidence</div>
+                                </div>
+                                <div class="match-details">
+                                    <p><i class="fas fa-check"></i> Facial features analyzed: 128 points</p>
+                                    <p><i class="fas fa-check"></i> 3D depth verification: Enabled</p>
+                                    <p><i class="fas fa-check"></i> Liveliness detection: Active</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="status-box" id="verification-status">
+                        <div class="status-icon">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="status-text" id="status-text">
+                            Ready for face verification
+                        </div>
+                        <div class="status-details">
+                            <p><i class="fas fa-lightbulb"></i> Ensure your face is clearly visible</p>
+                            <p><i class="fas fa-sun"></i> Good lighting improves accuracy</p>
+                            <p><i class="fas fa-user"></i> Remove glasses if possible</p>
+                        </div>
+                        <div id="verification-result" class="hidden">
+                            <div id="face-match-result"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-next-step hidden" id="next-to-iris">
+                <i class="fas fa-arrow-right"></i> Continue to Video-based Iris Scan
+            </button>
+        </div>
+        <!-- STEP 4: VIDEO-BASED IRIS VERIFICATION -->
+        <div class="auth-step" id="step4">
+            <h2><i class="fas fa-video"></i> Step 4: Video-based Iris Verification</h2>
+            <p>A 10-second video will be recorded of your eye movements. Follow the sequence as shown.</p>
+            <div class="video-verification-container">
+                <div class="video-instructions">
+                    <div class="instruction-box">
+                        <h3><i class="fas fa-info-circle"></i> Instructions:</h3>
+                        <ol>
+                            <li>Click "Start Recording" to begin</li>
+                            <li>A sequence of 4 directions will be displayed</li>
+                            <li>Follow each direction with your eyes when prompted</li>
+                            <li>The system will record a 10-second video of your eye movements</li>
+                            <li>After recording, the video will be analyzed automatically</li>
+                        </ol>
+                    </div>
+                    <div class="sequence-controls">
+                        <h3><i class="fas fa-random"></i> Eye Movement Sequence</h3>
+                        <div class="sequence-display">
+                            <div class="direction" id="dir1">?</div>
+                            <div class="direction" id="dir2">?</div>
+                            <div class="direction" id="dir3">?</div>
+                            <div class="direction" id="dir4">?</div>
+                        </div>
+                        <div class="sequence-text" id="sequence-text">
+                            Sequence will appear when recording starts
+                        </div>
+                    </div>
+                    <div class="recording-controls">
+                        <div class="control-buttons">
+                            <button class="btn-record" id="start-recording">
+                                <i class="fas fa-record-vinyl"></i> Start Recording
+                            </button>
+                            <button class="btn-stop" id="stop-recording" disabled>
+                                <i class="fas fa-stop"></i> Stop Recording
+                            </button>
+                            <button class="btn-play" id="play-recording" disabled>
+                                <i class="fas fa-play"></i> Play Recording
+                            </button>
+                        </div>
+                        <div class="recording-timer">
+                            <div class="timer-display">
+                                <i class="fas fa-clock"></i>
+                                <span id="timer">00:10</span>
+                            </div>
+                            <div class="recording-status" id="recording-status">
+                                Ready to record
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-section">
+                    <div class="video-container">
+                        <div class="video-preview" id="video-preview">
+                            <video id="iris-live-video" autoplay playsinline muted></video>
+                            <canvas id="iris-canvas"></canvas>
+                            <div class="video-overlay">
+                                <div class="eye-tracker">
+                                    <div class="eye">
+                                        <div class="iris" id="left-iris"></div>
+                                    </div>
+                                    <div class="eye">
+                                        <div class="iris" id="right-iris"></div>
+                                    </div>
+                                </div>
+                                <div class="current-direction" id="current-direction">
+                                    Look straight ahead
+                                </div>
+                                <div class="countdown" id="countdown">
+                                    Recording starts in: <span id="countdown-number">3</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="recorded-video hidden" id="recorded-video">
+                            <h4><i class="fas fa-film"></i> Recorded Video</h4>
+                            <video id="playback-video" controls></video>
+                            <div class="video-info">
+                                <p><i class="fas fa-info-circle"></i> Duration: <span id="video-duration">0s</span></p>
+                                <p><i class="fas fa-eye"></i> Eye movements detected: <span id="movements-detected">0</span></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="analysis-section">
+                        <div class="analysis-progress hidden" id="analysis-progress">
+                            <h4><i class="fas fa-chart-line"></i> Video Analysis</h4>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="analysis-progress-fill"></div>
+                            </div>
+                            <div class="progress-text" id="analysis-text">
+                                Analyzing video frames...
+                            </div>
+                        </div>
+                        <div class="detection-results">
+                            <div class="result-item">
+                                <span class="result-label">Video Quality:</span>
+                                <span class="result-value" id="video-quality">-</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Eye Detection:</span>
+                                <span class="result-value" id="eye-detection">-</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Sequence Match:</span>
+                                <span class="result-value" id="sequence-match">-</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Liveliness Score:</span>
+                                <span class="result-value" id="liveliness-score">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="verification-result hidden" id="iris-result">
+                <div class="result-success hidden" id="iris-success">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>✓ Video-based Iris Verification Successful!</h3>
+                    <p>Eye movement sequence verified from recorded video.</p>
+                    <div class="verification-details">
+                        <p><i class="fas fa-video"></i> Video recorded: 10 seconds</p>
+                        <p><i class="fas fa-eye"></i> Eye movements detected: <span id="detected-movements">4</span></p>
+                        <p><i class="fas fa-percentage"></i> Match confidence: <span id="match-confidence">96%</span></p>
+                    </div>
+                    <button class="btn-next-step" id="proceed-to-voting">
+                        <i class="fas fa-vote-yea"></i> Proceed to Voting
+                    </button>
+                </div>
+                <div class="result-failure hidden" id="iris-failure">
+                    <i class="fas fa-times-circle"></i>
+                    <h3>✗ Iris Verification Failed</h3>
+                    <p>Could not verify eye movements from video.</p>
+                    <div class="failure-reasons">
+                        <p><i class="fas fa-exclamation-triangle"></i> Possible issues:</p>
+                        <ul>
+                            <li>Poor lighting conditions</li>
+                            <li>Eyes not clearly visible</li>
+                            <li>Incorrect sequence followed</li>
+                            <li>Video quality too low</li>
+                        </ul>
+                    </div>
+                    <button class="btn-retry" id="retry-iris">
+                        <i class="fas fa-redo"></i> Try Again
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- STEP 5: VOTING INTERFACE (Updated from Step 4) -->
+        <div class="auth-step" id="step5">
+            <h2><i class="fas fa-vote-yea"></i> Step 5: Secure Voting Interface</h2>
+            <p>All biometric checks passed. You may now cast your vote securely.</p>
+            <div class="voting-container">
+                <div class="evm-machine">
+                    <div class="evm-header">
+                        <div class="evm-logo">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <div class="evm-title">
+                            Electronic Voting Machine
+                        </div>
+                        <div class="evm-status">
+                            <span class="status-unlocked">
+                                <i class="fas fa-lock-open"></i> UNLOCKED
+                            </span>
+                        </div>
+                    </div>
+                    <div class="evm-display">
+                        <div class="display-header">
+                            <div>Select Candidate</div>
+                            <div>Voter: <span id="voter-id">DIGILOCKER VERIFIED</span></div>
+                        </div>
+                        <div class="candidate-list">
+                            <div class="candidate" data-candidate="1">
+                                <div class="candidate-symbol">🌸</div>
+                                <div class="candidate-info">
+                                    <div class="candidate-name">S. KUMAR</div>
+                                    <div class="candidate-party">Democratic Alliance</div>
+                                </div>
+                                <div class="candidate-number">1</div>
+                                <button class="btn-vote" data-candidate="1">
+                                    VOTE
+                                </button>
+                            </div>
+                            <div class="candidate" data-candidate="2">
+                                <div class="candidate-symbol">✋</div>
+                                <div class="candidate-info">
+                                    <div class="candidate-name">P. SHARMA</div>
+                                    <div class="candidate-party">People's Front</div>
+                                </div>
+                                <div class="candidate-number">2</div>
+                                <button class="btn-vote" data-candidate="2">
+                                    VOTE
+                                </button>
+                            </div>
+                            <div class="candidate" data-candidate="3">
+                                <div class="candidate-symbol">🍃</div>
+                                <div class="candidate-info">
+                                    <div class="candidate-name">M. DEVI</div>
+                                    <div class="candidate-party">Green Progressive Party</div>
+                                </div>
+                                <div class="candidate-number">3</div>
+                                <button class="btn-vote" data-candidate="3">
+                                    VOTE
+                                </button>
+                            </div>
+                        </div>
+                        <div class="evm-controls">
+                            <div class="control-btn" id="btn-reset">
+                                <i class="fas fa-undo"></i> RESET
+                            </div>
+                            <div class="control-btn" id="btn-confirm" disabled>
+                                <i class="fas fa-check-double"></i> CONFIRM VOTE
+                            </div>
+                        </div>
+                    </div>
+                    <div class="evm-footer">
+                        <div class="security-status">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Multi-Factor Auth: COMPLETE</span>
+                        </div>
+                        <div>Session ID: <span id="session-id">#DIGI-2023-001</span></div>
+                    </div>
+                </div>
+                <div class="voting-instructions">
+                    <h3><i class="fas fa-info-circle"></i> Voting Instructions</h3>
+                    <ol>
+                        <li>Select your preferred candidate by clicking "VOTE"</li>
+                        <li>Review your selection in the confirmation area</li>
+                        <li>Click "CONFIRM VOTE" to submit your vote</li>
+                        <li>Once confirmed, your vote cannot be changed</li>
+                    </ol>
+                    <div class="confirmation-area">
+                        <h4><i class="fas fa-clipboard-check"></i> Vote Confirmation</h4>
+                        <div class="selected-candidate hidden" id="selected-candidate-display">
+                            No candidate selected
+                        </div>
+                        <div class="verification-summary">
+                            <h5><i class="fas fa-check-circle"></i> Verification Summary</h5>
+                            <ul>
+                                <li><i class="fas fa-check"></i> DigiLocker: Verified</li>
+                                <li><i class="fas fa-check"></i> ID Document: Verified</li>
+                                <li><i class="fas fa-check"></i> Face Match: Verified</li>
+                                <li><i class="fas fa-check"></i> Video-based Iris Scan: Verified</li>
+                            </ul>
+                        </div>
+                        <button class="btn-confirm-final hidden" id="final-confirm">
+                            <i class="fas fa-lock"></i> FINAL CONFIRMATION
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="vote-success hidden" id="vote-success">
+                <div class="success-animation">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>✓ Your Vote Has Been Recorded Securely!</h2>
+                <p>Thank you for participating in the democratic process.</p>
+                <div class="security-summary">
+                    <h3><i class="fas fa-shield-alt"></i> Security Audit Trail</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> DigiLocker Access: <span id="digilocker-time">14:30:25</span></li>
+                        <li><i class="fas fa-check"></i> Document Verification: <span id="doc-verify-time">14:31:10</span></li>
+                        <li><i class="fas fa-check"></i> Face Biometrics: <span id="face-verify-time">14:32:45</span></li>
+                        <li><i class="fas fa-check"></i> Video Iris Scan: <span id="iris-verify-time">14:33:55</span></li>
+                        <li><i class="fas fa-check"></i> Vote Encryption: <span id="vote-time">14:34:45</span></li>
+                        <li><i class="fas fa-check"></i> Blockchain Record: <span id="blockchain-time">14:35:10</span></li>
+                    </ul>
+                </div>
+                <button class="btn-restart" id="restart-sim">
+                    <i class="fas fa-redo"></i> Restart Simulation
+                </button>
+                <p class="demo-note">
+                    <i class="fas fa-flask"></i>
+                    This simulation demonstrates video-based iris authentication with DigiLocker integration for secure electronic voting.
+                </p>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-shield-alt"></i> Video-based Authentication</h4>
+                <p>10-second video recording for iris verification ensures liveness detection and prevents spoofing.</p>
+            </div>
+            <div class="footer-section">
+                <h4><i class="fas fa-cloud"></i> DigiLocker Integration</h4>
+                <p>Direct access to government-verified documents through secure DigiLocker API.</p>
+            </div>
+            <div class="footer-section">
+                <h4><i class="fas fa-user-secret"></i> Privacy</h4>
+                <p>Video recordings are processed locally and automatically deleted after verification.</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2023 Secure EVM Simulation with Video-based Authentication | For demonstration purposes only | Not an official government system</p>
+        </div>
+    </footer>
+    <!-- Scripts -->
+    <script src="mediapipe-handler.js"></script>
+    <script src="script.js"></script>
